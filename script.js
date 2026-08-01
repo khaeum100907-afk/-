@@ -3,11 +3,6 @@ const navToggle = document.querySelector(".nav-toggle");
 const navMenu = document.querySelector(".nav-menu");
 const form = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
-const yearEl = document.querySelector("#year");
-
-if (yearEl) {
-  yearEl.textContent = String(new Date().getFullYear());
-}
 
 function setHeaderState() {
   if (!header) return;

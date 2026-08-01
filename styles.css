@@ -23,11 +23,13 @@
 
 html {
   scroll-behavior: smooth;
+  height: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100%;
+  overflow-x: hidden;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.05rem;
@@ -83,15 +85,17 @@ textarea {
   z-index: 50;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
   color: var(--hero-text);
-  transition: color 0.3s ease;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
 .site-header.is-scrolled .logo,
 .site-header.menu-open .logo {
   color: var(--ink);
+  text-shadow: none;
 }
 
 .nav-menu {
@@ -100,14 +104,15 @@ textarea {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .nav-menu a {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
-  color: rgba(244, 246, 248, 0.92);
-  transition: color 0.25s ease, opacity 0.25s ease;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  transition: color 0.25s ease, opacity 0.25s ease, text-shadow 0.25s ease;
 }
 
 .nav-menu a:hover,
@@ -118,6 +123,7 @@ textarea {
 .site-header.is-scrolled .nav-menu a,
 .site-header.menu-open .nav-menu a {
   color: var(--ink-soft);
+  text-shadow: none;
 }
 
 .site-header.is-scrolled .nav-menu a:hover,
@@ -161,24 +167,29 @@ textarea {
 
 .hero {
   position: relative;
-  width: 100%;
-  height: 100svh;
-  min-height: 100svh;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   overflow: hidden;
   color: var(--hero-text);
+  background-color: #0a1016;
 }
 
 .hero-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: 0;
   width: 100%;
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
   transform: scale(1.06);
   animation: hero-zoom 10s ease-out forwards;
 }
@@ -191,9 +202,9 @@ textarea {
   background:
     linear-gradient(
       180deg,
-      rgba(10, 16, 22, 0.28) 0%,
-      rgba(10, 16, 22, 0.12) 40%,
-      rgba(10, 16, 22, 0.62) 100%
+      rgba(8, 12, 18, 0.45) 0%,
+      rgba(8, 12, 18, 0.28) 40%,
+      rgba(8, 12, 18, 0.68) 100%
     );
 }
 
@@ -202,7 +213,7 @@ textarea {
   z-index: 2;
   width: min(100% - 2rem, var(--max));
   margin: 0 auto;
-  padding: calc(var(--nav-h) + 2rem) 0 4.5rem;
+  padding: calc(var(--nav-h) + 1rem) 0 2rem;
 }
 
 .brand {
@@ -212,6 +223,10 @@ textarea {
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 8px 28px rgba(0, 0, 0, 0.45);
   opacity: 0;
   transform: translateY(24px);
   animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
@@ -225,6 +240,11 @@ textarea {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: translateY(24px);
   animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
@@ -233,8 +253,11 @@ textarea {
 .hero-lead {
   margin: 0 0 1.75rem;
   max-width: 34rem;
-  color: rgba(244, 246, 248, 0.88);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 1.05rem;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.55),
+    0 4px 16px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: translateY(24px);
   animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
@@ -316,11 +339,13 @@ textarea {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
 }
 
 .project-card {
+  height: 100%;
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -336,6 +361,7 @@ textarea {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 100%;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -351,30 +377,36 @@ textarea {
 }
 
 .project-visual {
-  aspect-ratio: 16 / 11;
-  background-position: center;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
 }
 
 .project-visual--1 {
-  background-image: linear-gradient(135deg, rgba(15, 118, 110, 0.35), rgba(18, 24, 31, 0.25)),
-    url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80");
+  /* Atlas Finance — fintech dashboard / analytics UI */
+  background-image: linear-gradient(160deg, rgba(15, 118, 110, 0.18), rgba(18, 24, 31, 0.12)),
+    url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80");
 }
 
 .project-visual--2 {
-  background-image: linear-gradient(135deg, rgba(18, 24, 31, 0.28), rgba(15, 118, 110, 0.2)),
-    url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80");
+  /* Noon Studio — web / UI design workspace */
+  background-image: linear-gradient(160deg, rgba(18, 24, 31, 0.14), rgba(15, 118, 110, 0.1)),
+    url("https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1400&q=80");
 }
 
 .project-visual--3 {
-  background-image: linear-gradient(135deg, rgba(15, 118, 110, 0.25), rgba(18, 24, 31, 0.3)),
-    url("https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80");
+  /* Pulse Habit — mobile app product UI */
+  background-image: linear-gradient(160deg, rgba(15, 118, 110, 0.14), rgba(18, 24, 31, 0.12)),
+    url("https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=80");
 }
 
 .project-body {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   gap: 0.45rem;
   padding: 1.25rem 1.3rem 1.4rem;
 }
@@ -396,8 +428,10 @@ textarea {
 
 .project-body p {
   margin: 0;
+  flex: 1 1 auto;
   color: var(--ink-soft);
   font-size: 0.96rem;
+  line-height: 1.55;
 }
 
 .contact {
@@ -476,24 +510,23 @@ textarea {
 }
 
 .site-footer {
-  width: min(100% - 2rem, var(--max));
-  margin: 0 auto;
-  padding: 1.5rem 0 2.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 1.75rem 1rem 2.25rem;
   border-top: 1px solid var(--line);
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
-.site-footer a {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.site-footer a:hover {
-  color: var(--accent-deep);
+.site-footer p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
 }
 
 @keyframes rise-in {
@@ -547,7 +580,7 @@ textarea {
   }
 
   .hero-content {
-    padding-bottom: 3.5rem;
+    padding: calc(var(--nav-h) + 0.5rem) 0 2rem;
   }
 
   .brand {
@@ -562,11 +595,6 @@ textarea {
   .work,
   .contact {
     padding-top: 4rem;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 
